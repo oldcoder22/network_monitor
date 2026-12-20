@@ -51,6 +51,18 @@ cannot launch ping, the monitor prints a warning and marks the check offline.
 `N/A` means no response time was available. Missing or invalid configuration
 stops the run with an error and exit code 1.
 
+## Status history
+
+Each completed report is saved to `status_history.sqlite3` beside `main.py`
+before it is printed. The database, history tables, and device-history index
+are created automatically when missing. The database stores a UTC completion
+timestamp for each report, including empty reports, and one status row per
+device with its name, address, online status, and response time. Recreating a
+missing database or table cannot recover records that were deleted; surviving
+status rows are not attached to newly created reports. If the history cannot
+be saved, the monitor reports the database error to stderr, exits with code 1,
+and does not print the unsaved report.
+
 ## Development
 
 `main.py` coordinates the run. `devices.py` loads and validates the configuration,

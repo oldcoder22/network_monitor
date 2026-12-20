@@ -13,10 +13,12 @@ def generate_report(results: list[tuple[str, str, bool, str | None]]) -> str:
         online += reachable
         lines.append(f"{name:<{width}} {address:<18} {status:<10} {latency or 'N/A'}")
 
-    lines.extend([
-        rule,
-        f"{'Devices checked:':<20}{len(results):>3}",
-        f"{'Online:':<20}{online:>3}",
-        f"{'Offline:':<20}{len(results) - online:>3}",
-    ])
+    lines.append(rule)
+    summary = {
+        "Devices checked:": len(results),
+        "Online:": online,
+        "Offline:": len(results) - online,
+    }
+    for label, count in summary.items():
+        lines.append(f"{label:<18}{count:>3}")
     return "\n".join(lines)
