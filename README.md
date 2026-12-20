@@ -1,6 +1,6 @@
 # Home Network Monitor
 
-Run a single check of your home devices and print a table of IP addresses,
+Check the status of your home devices and print a table of IP addresses,
 reachability, response times, and totals.
 
 ## Run
@@ -21,13 +21,22 @@ Edit `devices.json` beside `main.py`. For example,
 
 ```json
 {
+  "poll_interval_seconds": 60,
   "timeout_seconds": 2,
   "devices": {
     "Router": "192.168.0.1",
-    "Printer": "192.168.0.25"
+    "Printer": {"address": "192.168.0.25", "enabled": false, "timeout_seconds": 5}
   }
 }
 ```
+
+The first check runs immediately. Set `poll_interval_seconds` to the number of whole
+seconds to wait after each report. Zero or omission runs once. Press Ctrl+C to
+stop repeated polling. Restart the monitor to apply configuration changes.
+
+Devices default to enabled. Set `enabled` to false to skip a device and exclude
+it from totals. If all devices are disabled, the monitor prints one empty report
+and exits. A device can override the global `timeout_seconds` as shown above.
 
 Use a unique, nonblank name and an IPv4 address for each device. Include at
 least one device. The optional reply timeout defaults to 1 second and accepts

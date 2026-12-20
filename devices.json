@@ -1,14 +1,15 @@
 {
+  "poll_interval_seconds": 0,
   "timeout_seconds": 1,
   "devices": {
-    "Unifi Router": "192.168.0.1",
-    "NAS-Documents": "192.168.0.152",
-    "NAS-Media": "192.168.0.5",
-    "Home Assistant": "192.168.0.10",
-    "r2d2- Linux ": "192.168.0.236",
-    "AdGard": "192.168.0.80",
-    "Luchenbach": "192.168.0.199",
-    "Schlitterbahn": "192.168.0.99",
-    "Yosemite": "192.168.0.38"
+    "Unifi Router": {"address": "192.168.0.1", "enabled": true},
+    "NAS-Documents": {"address": "192.168.0.152", "enabled": true},
+    "NAS-Media": {"address": "192.168.0.5", "enabled": true},
+    "Home Assistant": {"address": "192.168.0.10", "enabled": true},
+    "r2d2- Linux ": {"address": "192.168.0.236", "enabled": true},
+    "AdGard": {"address": "192.168.0.80", "enabled": true},
+    "Luchenbach": {"address": "192.168.0.199", "enabled": true},
+    "Schlitterbahn": {"address": "192.168.0.99", "enabled": true},
+    "Yosemite": {"address": "192.168.0.38", "enabled": true}
   }
 }

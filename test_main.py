@@ -139,16 +139,45 @@ class PingDeviceTests(unittest.TestCase):
 
 
 class DeviceInventoryTests(unittest.TestCase):
+    @patch("main.time.sleep", side_effect=[None, KeyboardInterrupt])
+    @patch("monitor.ping_device_with_response_time", return_value=(True, None))
+    def test_polling(self, ping, sleep):
+        config = {
+            "poll_interval_seconds": 10,
+            "devices": {
+                "Router": {"address": "192.0.2.1", "timeout_seconds": 4},
+                "NAS": {"address": "192.0.2.2", "enabled": False},
+            },
+        }
+        with patch.object(Path, "read_text", return_value=json.dumps(config)):
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(main.main(), 0)
+        self.assertNotIn("NAS", output.getvalue())
+        self.assertEqual(ping.call_count, 2)
+        ping.assert_called_with("192.0.2.1", 4)
+        sleep.assert_called_with(10)
+
+    def test_invalid_settings(self):
+        for interval, enabled, timeout in [
+            (-1, True, 1), (True, True, 1), (1.5, True, 1),
+            (0, "false", 1), (0, True, 0),
+        ]:
+            entry = {"address": "192.0.2.1", "enabled": enabled, "timeout_seconds": timeout}
+            config = {"poll_interval_seconds": interval, "devices": {"NAS": entry}}
+            with patch.object(Path, "read_text", return_value=json.dumps(config)):
+                with self.assertRaises(ValueError):
+                    devices.load_config()
+
     def test_config_validation(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "devices.json"
             inventory = {"Router": "192.0.2.1"}
             path.write_text(json.dumps({"devices": inventory}))
-            self.assertEqual(devices.load_config(path), (inventory, 1))
+            self.assertEqual(devices.load_config(path), ({"Router": devices.Device("192.0.2.1", 1)}, 0))
             for timeout in [3, 0, -1, True, 1.5, "5", 3601]:
                 path.write_text(json.dumps({"devices": inventory, "timeout_seconds": timeout}))
                 if timeout == 3:
-                    self.assertEqual(devices.load_config(path), (inventory, 3))
+                    self.assertEqual(devices.load_config(path), ({"Router": devices.Device("192.0.2.1", 3)}, 0))
                 else:
                     with self.assertRaises(ValueError):
                         devices.load_config(path)
@@ -173,12 +202,13 @@ class DeviceInventoryTests(unittest.TestCase):
 
     def test_inventory_has_valid_ips(self):
         inventory, _ = devices.load_config()
-        self.assertTrue(inventory)
-        for address in inventory.values():
-            ipaddress.ip_address(address)
+        for device in inventory.values():
+            ipaddress.ip_address(device.address)
 
     @patch("main.load_config", return_value=(
-        {"Router": "192.0.2.1", "NAS": "192.0.2.2", "Printer": "192.0.2.3"}, 3
+        {"Router": devices.Device("192.0.2.1", 3),
+         "NAS": devices.Device("192.0.2.2", 3),
+         "Printer": devices.Device("192.0.2.3", 3)}, 0
     ))
     @patch(
         "monitor.ping_device_with_response_time",
