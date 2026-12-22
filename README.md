@@ -6,8 +6,16 @@ reachability, response times, and totals.
 ## Run
 
 Use Python 3.14 or newer with the system `ping` command on your PATH.
-No third-party Python packages are required. Review the addresses in
-`devices.json`, then run this command from the project directory.
+No third-party Python packages are required.
+
+Before the first run, set up your device list in the project directory.
+
+1. Rename `sample_devices.json` to `devices.json` beside `main.py`. If you
+   already have a personal `devices.json`, keep it and skip this step.
+2. Edit `devices.json` to replace the sample names and IPv4 addresses with
+   those of your own devices. Add or remove entries as needed.
+
+Run the monitor from the project directory.
 
 ```bash
 python main.py

@@ -1,0 +1,14 @@
+# Personal device configuration
+devices.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# macOS metadata
+.DS_Store
+._*
+
+# Local status history
+status_history.sqlite3
+

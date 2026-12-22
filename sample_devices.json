@@ -1,0 +1,15 @@
+{
+  "poll_interval_seconds": 0,
+  "timeout_seconds": 1,
+  "devices": {
+    "Unifi Router": {"address": "192.168.1.10", "enabled": true},
+    "NAS-Documents": {"address": "192.168.1.155", "enabled": true},
+    "NAS-Media": {"address": "192.168.1.5", "enabled": true},
+    "Home Assistant": {"address": "192.168.1.10", "enabled": true},
+    "r2d2": {"address": "192.168.1.236", "enabled": true},
+    "AdGuard": {"address": "192.168.1.80", "enabled": true},
+    "Littlebach": {"address": "192.168.1.199", "enabled": true},
+    "Autobahn": {"address": "192.168.1.99", "enabled": true},
+    "Yosemite": {"address": "192.168.1.38", "enabled": true}
+  }
+}
